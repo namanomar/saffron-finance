@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+body {
+  background: radial-gradient(1200px 500px at 10% -10%, #ffedd5 0%, transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, #e0e7ff 0%, transparent 55%), #f8fafc;
+  background-attachment: fixed;
+  color: #0f172a;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-sm; }
+  .btn { @apply inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-slate-700 active:scale-95 disabled:opacity-40; }
+  .btn-ghost { @apply inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 active:scale-95; }
+  .field { @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100; }
+  .th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .td { @apply border-t border-slate-100 px-3 py-2.5 align-top text-sm; }
+}
