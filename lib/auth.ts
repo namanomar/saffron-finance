@@ -5,11 +5,14 @@ import type { Role } from "./types";
 
 const COOKIE = "svf_session";
 const dev = process.env.NODE_ENV !== "production";
-/** No password under `next dev` (bound to localhost). Any production build still asks for one. */
-export const openAccess = dev;
+/**
+ * No password under `next dev` (bound to localhost). A deployment asks for one unless OPEN_ACCESS=true,
+ * which lets ANYONE with the link read and change the data and use the OpenAI key.
+ */
+export const openAccess = dev || process.env.OPEN_ACCESS === "true";
 
 function env(name: string, devDefault: string) {
-  const v = process.env[name] || (dev ? devDefault : "");
+  const v = process.env[name] || (openAccess ? devDefault : "");
   if (!v) throw new Error(`${name} is not set`);
   return v;
 }

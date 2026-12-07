@@ -30,7 +30,10 @@ npm run dev
 ```
 
 Open http://localhost:3000. Local development has no password: use **Switch to preparer / releaser**.
-Production builds require both passwords. Data is kept in `.data/`.
+Production builds require both passwords unless `OPEN_ACCESS=true`. Data is kept in `.data/`.
+
+> **Warning:** with `OPEN_ACCESS=true`, anyone who has the link can read, change and delete the data, act as
+> preparer or releaser, and spend your OpenAI credit. Use it only for a demo with made-up data.
 
 ## AI assistant
 
